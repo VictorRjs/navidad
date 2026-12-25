@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feliz Navidad, Sofia 🎄</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Homemade+Apple&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="acuarela" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <radialGradient id="rojo" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f0565c"/><stop offset=".55" stop-color="#c2182b"/><stop offset="1" stop-color="#7c0a18"/></radialGradient>
+    <radialGradient id="rosa" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffc4da"/><stop offset=".55" stop-color="#ea6c9c"/><stop offset="1" stop-color="#b73d6d"/></radialGradient>
+    <radialGradient id="oro" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffeaa6"/><stop offset=".55" stop-color="#e0a93a"/><stop offset="1" stop-color="#9a6a17"/></radialGradient>
+    <radialGradient id="azul" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a9d4f5"/><stop offset=".55" stop-color="#3f7fc0"/><stop offset="1" stop-color="#1f4a7a"/></radialGradient>
+  </defs>
+</svg>
+<main class="carta">
+
+  <!-- Portada -->
+  <section class="papel portada">
+    <div id="guirnalda-top" class="guirnalda arriba"></div>
+
+    <div class="fila">
+    <div class="colgante">
+      <div class="hilo"></div>
+      <div id="estrella"></div>
+      <h1 class="fecha"><span>de</span>Diciembre</h1>
+    </div>
+      <div class="pj pj-bastoncito" data-personaje="bastoncito"></div>
+      <div class="pj pj-bota" data-personaje="bota"></div>
+    </div>
+    <div class="lateral izq" data-adorno="rojo"></div>
+    <div class="lateral der" data-adorno="oro"></div>
+
+    <div class="fila">
+    <button id="musica" class="musica" type="button" aria-label="Reproducir música" aria-pressed="false">
+      <svg viewBox="0 0 160 130" aria-hidden="true">
+        <path id="arco" d="M28 82 A52 52 0 0 1 132 82" fill="none"/>
+        <text class="arco-texto"><textPath href="#arco" startOffset="50%" text-anchor="middle">PLAY THE MUSIC</textPath></text>
+        <g class="disco">
+          <circle cx="80" cy="84" r="32" fill="#fff"/>
+          <circle cx="80" cy="84" r="28" fill="none" stroke="#b3101c" stroke-width="9" stroke-dasharray="14 8"/>
+        </g>
+        <circle cx="80" cy="84" r="23" fill="#ee4035"/>
+        <path class="ico-play" d="M73 72 L93 84 L73 96 Z" fill="#fff"/>
+        <path class="ico-pausa" d="M71 73 h7 v22 h-7z M83 73 h7 v22 h-7z" fill="#fff"/>
+      </svg>
+    </button>
+      <div class="pj pj-santa" data-personaje="santa"></div>
+      <div class="pj pj-reno" data-personaje="reno"></div>
+    </div>
+
+    <div class="cargando">
+      <div id="iconos" class="adornos"></div>
+      <div class="barra"><div id="relleno"></div></div>
+      <p id="estado">loading...</p>
+      <div class="pj pj-nevado" data-personaje="nevado"></div>
+      <div class="pj pj-paquete" data-personaje="paquete"></div>
+    </div>
+
+    <div class="flecha" aria-hidden="true">↓</div>
+    <div class="pueblo" data-pueblo></div>
+  </section>
+
+  <!-- Cielo y árbol -->
+  <section class="cielo">
+    <canvas id="nieve"></canvas>
+    <div id="guirnalda-cielo" class="guirnalda"></div>
+    <h2 class="feliz aparece">Feliz Navidad</h2>
+    <p class="nombre aparece" data-para></p>
+    <div class="pista"><div id="trineo" class="trineo"></div></div>
+    <div id="arbol" class="arbol aparece"></div>
+  </section>
+
+  <!-- Carta -->
+  <section class="papel zona-carta">
+    <figure class="polaroid aparece">
+      <div id="nosotros"></div>
+      <figcaption>Nuestra primera Navidad ❤</figcaption>
+    </figure>
+    <h2 class="titulo aparece">Una carta para ti</h2>
+    <div class="pj pj-bota carta-bota" data-personaje="bota"></div>
+    <div class="pj pj-bastoncito carta-baston" data-personaje="bastoncito"></div>
+    <article class="hoja aparece">
+      <div class="deco ramo-a" data-dibujo="ramillete"></div>
+      <div class="deco cascabeles" data-dibujo="campanas"></div>
+      <div class="deco sellos" data-dibujo="sellos"></div>
+      <p class="saludo" id="saludo"></p>
+      <div id="parrafos"></div>
+      <p id="despedida"></p>
+      <p class="firma">Con amor, <span data-de></span></p>
+      <div class="deco dulce" data-dibujo="baston"></div>
+      <div class="deco ramo-b" data-dibujo="ramillete"></div>
+      <div class="pj pj-nevado carta-nevado" data-personaje="nevado"></div>
+    </article>
+  </section>
+
+  <!-- Cupones -->
+  <section class="papel zona-cupones">
+    <div class="pueblo" data-pueblo></div>
+    <div class="colina"></div>
+    <div class="encabezado aparece">
+      <div class="ave" data-dibujo="petirrojo"></div>
+      <div class="pj pj-santa cupon-santa" data-personaje="santa"></div>
+      <h2 class="titulo">¡Cupones<br>Navideños!</h2>
+    </div>
+    <p class="ayuda">Toca un cupón para pedírmelo por WhatsApp</p>
+    <div id="cupones" class="cupones"></div>
+    <div class="despedida-pj">
+      <div class="pj pj-reno fin-reno" data-personaje="reno"></div>
+      <div class="pj pj-paquete fin-paquete" data-personaje="paquete"></div>
+    </div>
+    <div class="separador" data-dibujo="acebo"></div>
+    <p class="final aparece">De: <span data-de></span><br>Para: <span data-para></span> ❤</p>
+  </section>
+
+</main>
+<script src="js/texto.js"></script>
+<script src="js/dibujos.js"></script>
+<script src="js/carta.js"></script>
+<script src="js/rosado.js"></script>
+<script src="js/cielo.js"></script>
+<script src="js/nosotros.js"></script>
+</body>
+</html>
